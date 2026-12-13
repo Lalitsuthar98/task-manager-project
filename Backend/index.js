@@ -4,7 +4,7 @@ import express from "express"
 import dbconnection from "./config/databaseconnection.js";
 import cors from "cors"
 import user from  "./Routes/authRoutes.js"
-import router from "./routes/goalRoutes.js";
+import router from "./Routes/goalRoutes.js";
 import { startDailyReminderJob } from "./jobs/dailyReminder.js";
 
 const app = express()

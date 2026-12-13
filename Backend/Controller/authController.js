@@ -2,7 +2,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../model/User.js";
 import Goal from "../model/Goals.js";
-// import { SignupSchema, loginSchema } from "../Validator/authValidator.js";
+ import { SignupSchema, loginSchema } from "../Validator/authValidator.js";
 
 
 const isProd = process.env.NODE_ENV === "production";
