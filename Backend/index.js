@@ -10,10 +10,27 @@ import { startDailyReminderJob } from "./jobs/dailyReminder.js";
 const app = express()
 app.set("trust proxy", 1);
 
-app.use(cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
-    credentials:true
-}))
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      const allowedOrigins = [
+        process.env.CLIENT_URL,
+        "http://localhost:5173",
+      ];
+      // Allow requests with no origin (like mobile apps/curl) or matching Vercel URLs
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        /^https:\/\/task-manager-project.*\.vercel\.app$/.test(origin)
+      ) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
 
 app.use(cookieParser());
 app.use(express.json());
